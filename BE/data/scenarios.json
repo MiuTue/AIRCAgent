@@ -1,0 +1,6 @@
+[
+  {"id": "T1", "topic": "Du lịch", "budget_s": 300, "close": null},
+  {"id": "T2", "topic": "Du lịch", "budget_s": 300, "close": {"exhibit_id": "VR", "after_open": "ST"}},
+  {"id": "T3", "topic": "Du lịch", "budget_s": 300, "close": {"exhibit_id": "ST", "after_open": null}},
+  {"id": "T4", "topic": "Camera", "budget_s": 120, "close": {"exhibit_id": "CAM", "after_open": null}}
+]

@@ -1,0 +1,37 @@
+# Local secrets and machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python environments, caches and generated session logs
+.venv/
+venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/BE/runtime/
+
+# Frontend dependencies and generated files
+node_modules/
+.npm-cache/
+.vite/
+dist/
+coverage/
+
+# Local assignment and model weights
+/De_thuc_tap_AIRC.docx
+*.gguf
+*.safetensors

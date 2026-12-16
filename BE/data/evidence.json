@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "documents": {
+    "ST-REPORT": {
+      "title": "Báo cáo thực tập tại AIRC",
+      "publisher": "Giáp Hoàng Thịnh, bản công khai trên Scribd",
+      "kind": "public_internship_report",
+      "url": "https://www.scribd.com/document/990930901/Bao-Cao-Thuc-Tap"
+    },
+    "ITI-MEETING": {
+      "title": "Hợp tác nghiên cứu ứng dụng trí tuệ nhân tạo trong công nghệ y tế số với Mobifone Global và Omigroup",
+      "publisher": "Viện Công nghệ Thông tin, ĐHQGHN",
+      "kind": "official_public_article",
+      "url": "https://iti.vnu.edu.vn/hop-tac-nghien-cuu-ung-dung-tri-tue-nhan-tao-trong-cong-nghe-y-te-so-voi-mobifone-global-va-omigroup/"
+    },
+    "AIRC-BRIEF": {
+      "title": "Hướng dẫn viên AI trong không gian AIRC",
+      "publisher": null,
+      "kind": "local_assignment",
+      "path": "De_thuc_tap_AIRC.docx"
+    },
+    "VQA-PAPER": {
+      "title": "VQA: Visual Question Answering",
+      "publisher": "Agrawal và cộng sự, ICCV 2015",
+      "kind": "research_paper",
+      "url": "https://arxiv.org/abs/1505.00468"
+    },
+    "MDN-WEBXR": {
+      "title": "WebXR Device API",
+      "publisher": "MDN Web Docs",
+      "kind": "technical_documentation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API"
+    },
+    "ITI-CAM": {
+      "title": "Seminar về các hệ thống Camera giám sát thông minh và Agentic AI cá nhân hóa",
+      "publisher": "Viện Công nghệ Thông tin, ĐHQGHN",
+      "kind": "official_public_article",
+      "url": "https://iti.vnu.edu.vn/seminar-tri-tue-nhan-tao-ung-dung-trong-cac-he-thong-camera-giam-sat-thong-minh-va-agentic-ai-ca-nhan-hoa/"
+    },
+    "AIRC-ROOM-DEMO": {
+      "title": "Nội dung minh họa các phòng AIRC",
+      "publisher": "Nguyên mẫu tham quan AIRC",
+      "kind": "simulated_room_context",
+      "path": "BE/data/evidence.json"
+    }
+  },
+  "chunks": [
+    {
+      "source_id": "ST-REPORT-TOUR-BUILDER",
+      "exhibit_id": "ST",
+      "intent": "capability",
+      "document_id": "ST-REPORT",
+      "locator": "Chương 4, đoạn mô tả đầu vào và đầu ra của Tour Builder",
+      "quote": "lịch trình theo ngày với mốc đến - rời, các chặng di chuyển, tổng thời gian/chi phí",
+      "answer": "Theo báo cáo thực tập tại AIRC, SmartTravel đề xuất lịch trình du lịch theo ngày, gồm giờ đến và rời từng điểm, các chặng di chuyển, tổng thời gian và chi phí.",
+      "keywords": [
+        "lên lịch",
+        "lập kế hoạch đi chơi",
+        "sắp xếp chuyến đi",
+        "smarttravel làm gì",
+        "smart travel làm gì",
+        "smarttravel là gì",
+        "smarttravel giúp gì",
+        "smarttravel dùng để làm gì",
+        "lên kế hoạch du lịch"
+      ]
+    },
+    {
+      "source_id": "QA-ITI-VQA",
+      "exhibit_id": "QA",
+      "intent": "showcase",
+      "document_id": "ITI-MEETING",
+      "locator": "Đoạn bắt đầu bằng Trong buổi thảo luận, trung tâm AIRC",
+      "quote": "Hệ thống Hỏi đáp trực quan (VQA)",
+      "answer": "Bài viết của Viện Công nghệ Thông tin ghi nhận AIRC đã giới thiệu Hệ thống Hỏi đáp trực quan (VQA)."
+    },
+    {
+      "source_id": "CAM-ITI-CAMERA",
+      "exhibit_id": "CAM",
+      "intent": "showcase",
+      "document_id": "ITI-MEETING",
+      "locator": "Đoạn bắt đầu bằng Trong buổi thảo luận, trung tâm AIRC",
+      "quote": "Camera thông minh",
+      "answer": "Bài viết của Viện Công nghệ Thông tin ghi nhận AIRC đã giới thiệu camera thông minh."
+    },
+    {
+      "source_id": "VR-BRIEF-WEBXR",
+      "exhibit_id": "VR",
+      "intent": "demo_navigation",
+      "document_id": "AIRC-BRIEF",
+      "locator": "Mục WebXR",
+      "quote": "Cho phép khách vào chế độ VR trên thiết bị hỗ trợ WebXR và dùng chuột, bàn phím khi không có kính.",
+      "answer": "Theo đề, bản mô phỏng hỗ trợ chế độ VR trên thiết bị có WebXR và cho phép đi bằng chuột, bàn phím.",
+      "keywords": [
+        "không có kính",
+        "không cần kính",
+        "cách di chuyển",
+        "dùng phím nào"
+      ]
+    },
+    {
+      "source_id": "ST-REPORT-INPUTS",
+      "exhibit_id": "ST",
+      "intent": "inputs",
+      "document_id": "ST-REPORT",
+      "locator": "Chương 4, mục 4.1.1",
+      "quote": "ngân sách, độ dài chuyến đi",
+      "answer": "Theo báo cáo thực tập, SmartTravel cân nhắc ngân sách, độ dài chuyến đi và ưu tiên hoạt động của khách để sắp lịch trình.",
+      "keywords": [
+        "đầu vào",
+        "ngân sách",
+        "sở thích",
+        "độ dài chuyến đi",
+        "cần thông tin",
+        "ưu tiên hoạt động",
+        "phải nhập gì",
+        "cần nhập",
+        "cần cung cấp",
+        "dựa vào đâu",
+        "dựa trên những gì",
+        "cần biết gì"
+      ]
+    },
+    {
+      "source_id": "ST-DEMO-MAP",
+      "exhibit_id": "ST",
+      "intent": "demo_example",
+      "document_id": "AIRC-ROOM-DEMO",
+      "locator": "Phòng SmartTravel · bàn bản đồ",
+      "quote": "Bàn bản đồ mô phỏng một chuyến đi gồm bảo tàng, quán ăn và công viên.",
+      "answer": "Bàn bản đồ minh họa cách xếp bảo tàng, quán ăn và công viên vào một hành trình mẫu. Thứ tự có thể đổi nếu giờ mở cửa hoặc quỹ thời gian thay đổi. Đây là ví dụ dùng trong phòng.",
+      "keywords": [
+        "bàn bản đồ",
+        "bản đồ minh họa",
+        "ví dụ",
+        "phòng này có gì"
+      ]
+    },
+    {
+      "source_id": "VR-MDN-COMPARISON",
+      "exhibit_id": "VR",
+      "intent": "vr_ar",
+      "document_id": "MDN-WEBXR",
+      "locator": "Đoạn mở đầu",
+      "quote": "presenting virtual worlds (virtual reality, or VR), or for adding graphical imagery to the real world, (augmented reality, or AR)",
+      "answer": "VR đưa bạn vào môi trường ảo. AR đặt hình ảnh số lên khung cảnh thật. Bảo tàng AIRC hiện có chế độ VR để tham quan mô hình 3D.",
+      "keywords": [
+        "khác ar",
+        "khác vr",
+        "khác nhau",
+        "so sánh vr",
+        "vr và ar",
+        "thực tế tăng cường",
+        "phân biệt vr",
+        "vr với ar",
+        "ar và vr",
+        "vr là gì",
+        "ar là gì",
+        "vr ar là gì"
+      ]
+    },
+    {
+      "source_id": "VR-DEMO-STATION",
+      "exhibit_id": "VR",
+      "intent": "demo_example",
+      "document_id": "AIRC-ROOM-DEMO",
+      "locator": "Phòng VR/AR · khu thử",
+      "quote": "Khu thử của bản mô phỏng gồm bàn điều khiển và giá kính mô hình.",
+      "answer": "Bàn điều khiển và giá kính mô hình minh họa cách chuẩn bị cho một lượt tham quan VR. Bạn có thể đi quanh và dùng nút Vào VR trên thiết bị hỗ trợ.",
+      "keywords": [
+        "khu trải nghiệm",
+        "giá kính",
+        "bàn điều khiển",
+        "phòng này có gì",
+        "trạm này có gì"
+      ]
+    },
+    {
+      "source_id": "QA-VQA-IO",
+      "exhibit_id": "QA",
+      "intent": "inputs",
+      "document_id": "VQA-PAPER",
+      "locator": "Tóm tắt bài báo",
+      "quote": "Given an image and a natural language question about the image, the task is to provide an accurate natural language answer.",
+      "answer": "Hỏi đáp trực quan nhận một ảnh và một câu hỏi về ảnh đó. Đầu ra là câu trả lời bằng ngôn ngữ tự nhiên. Đây là mô tả bài toán VQA trong bài báo.",
+      "keywords": [
+        "đầu vào",
+        "đầu ra",
+        "nhận gì",
+        "nhận ảnh",
+        "trả gì",
+        "dữ liệu gì",
+        "hoạt động thế nào",
+        "vqa làm gì",
+        "vqa là gì",
+        "hỏi về ảnh",
+        "hỏi về hình",
+        "vận hành ra sao",
+        "hoạt động ra sao",
+        "cần cung cấp",
+        "cần nhập gì",
+        "trả về gì"
+      ]
+    },
+    {
+      "source_id": "QA-DEMO-IMAGE",
+      "exhibit_id": "QA",
+      "intent": "demo_example",
+      "document_id": "AIRC-ROOM-DEMO",
+      "locator": "Phòng Hỏi đáp trực quan · bảng ảnh mẫu",
+      "quote": "Ảnh minh họa có ba khối xanh và một khối vàng.",
+      "answer": "Ví dụ ở bảng ảnh mẫu, khách có thể hỏi “Có bao nhiêu khối xanh?”. Câu trả lời của hình minh họa này là ba. Đây là ví dụ tĩnh để giải thích cách đặt câu hỏi về ảnh.",
+      "keywords": [
+        "ví dụ",
+        "ảnh mẫu",
+        "bao nhiêu khối",
+        "bảng ảnh",
+        "minh họa",
+        "mấy khối xanh",
+        "bao nhiêu hình khối xanh"
+      ]
+    },
+    {
+      "source_id": "CAM-ITI-TRACKING",
+      "exhibit_id": "CAM",
+      "intent": "challenges",
+      "document_id": "ITI-CAM",
+      "locator": "Bài trình bày về theo dõi qua nhiều camera",
+      "quote": "che khuất trong môi trường đông người, sự thay đổi ngoại hình giữa các camera",
+      "answer": "Seminar tại Viện CNTT nêu các khó khăn của theo dõi đa camera như che khuất, góc nhìn thay đổi và các khoảng thời gian khi đối tượng rời vùng quan sát. Đây là bối cảnh nghiên cứu, chưa phải thông số của sản phẩm SmartCam.",
+      "keywords": [
+        "theo dõi đa camera",
+        "khó khăn",
+        "che khuất",
+        "đổi góc nhìn",
+        "qua nhiều camera",
+        "bị che",
+        "khuất tầm nhìn",
+        "nhiều góc quay",
+        "nhiều máy quay",
+        "thách thức"
+      ]
+    },
+    {
+      "source_id": "CAM-DEMO-STATION",
+      "exhibit_id": "CAM",
+      "intent": "demo_example",
+      "document_id": "AIRC-ROOM-DEMO",
+      "locator": "Phòng SmartCam · màn hình theo dõi",
+      "quote": "Camera mô hình và màn hình dùng khung màu để minh họa việc theo dõi đối tượng qua các vùng quan sát.",
+      "answer": "Trạm minh họa một camera gắn trên chân và màn hình hiển thị khung theo dõi. Khung màu là dữ liệu mô phỏng, dùng để giải thích cách quan sát một đối tượng qua các vùng khác nhau.",
+      "keywords": [
+        "trạm camera minh họa",
+        "màn hình theo dõi",
+        "khung màu",
+        "chân camera",
+        "phòng này có gì",
+        "trạm này có gì",
+        "khung trên màn hình",
+        "ô màu",
+        "khung chữ nhật"
+      ]
+    }
+  ]
+}

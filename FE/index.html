@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1119">
+    <title>Không gian AIRC · Tour tương tác</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <script type="module" src="/js/ui/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Trang chủ AIRC"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>AIRC</strong><small>TRIỂN LÃM TƯƠNG TÁC</small></span></a>
+      <div class="top-actions">
+        <span id="connection" class="connection"><i></i><span>Đang kết nối</span></span>
+        <button id="reset-camera" class="button subtle" type="button">↺ Về sảnh</button>
+        <button id="xr-button" class="button outline" type="button" disabled><svg width="19" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16q2 0 2 3v8q0 3-4 2l-4-4h-4l-4 4q-4 1-4-2V7q0-3 2-3Z"/></svg><span>Vào VR</span></button>
+      </div>
+    </header>
+    <main class="workspace">
+      <div class="tour-layout">
+        <section class="experience" aria-label="Không gian 3D">
+          <div id="viewport" class="viewport" tabindex="0" aria-label="Cảnh 3D. Dùng WASD để đi và kéo chuột để nhìn.">
+            <div id="scene-fallback" class="scene-fallback">Đang tải không gian AIRC…</div>
+            <div class="location"><span class="pin-dot"></span><span id="location-name">Sảnh đón tiếp</span></div>
+            <div class="crosshair" aria-hidden="true"></div>
+            <div class="map">
+              <p>MẶT BẰNG</p>
+              <canvas id="minimap" width="320" height="260" aria-label="Bản đồ vị trí"></canvas>
+            </div>
+            <div class="viewport-actions">
+              <button id="walk-button" class="button primary" type="button" hidden>Đi đến điểm tiếp theo ↗</button>
+              <button id="interaction-button" class="button outline" type="button" hidden>Mở thẻ <kbd>E</kbd></button>
+            </div>
+            <div class="touch-pad" aria-label="Di chuyển">
+              <button type="button" data-move="KeyW" aria-label="Tiến">↑</button>
+              <button type="button" data-move="KeyA" aria-label="Trái">←</button>
+              <button type="button" data-move="KeyS" aria-label="Lùi">↓</button>
+              <button type="button" data-move="KeyD" aria-label="Phải">→</button>
+            </div>
+          </div>
+          <nav class="rooms" id="rooms" aria-label="Đi đến phòng"></nav>
+          <div class="controls-bar">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span>
+            <span><b>↔</b> Kéo để nhìn quanh</span>
+            <span><kbd>E</kbd> Mở trạm</span>
+            <span id="xr-hint" class="xr-hint">Desktop</span>
+          </div>
+        </section>
+        <aside class="agent" aria-labelledby="agent-title">
+          <div class="agent-header">
+            <span class="agent-icon" aria-hidden="true">✦</span>
+            <div><h2 id="agent-title">Hướng dẫn viên AI</h2><p>Lập tuyến · Hỏi đáp tại phòng</p></div>
+            <span id="planner" class="planner" hidden></span>
+            <button id="agent-toggle" class="agent-toggle" type="button" aria-label="Thu gọn hướng dẫn viên" aria-expanded="true" aria-controls="agent-content ask-form">−</button>
+          </div>
+          <div id="agent-content" class="agent-content">
+            <form id="tour-form" class="tour-form">
+              <div class="intro"><h3>Khám phá AIRC</h3><p>Chọn chủ đề và thời gian để mình lên tuyến tối đa hai điểm. Bạn cũng có thể tự đi bằng các nút bên dưới cảnh.</p></div>
+              <div><label for="topic">Chủ đề</label><select id="topic" name="topic" required><option>Du lịch</option><option>Camera</option></select></div>
+              <div><label for="budget">Thời gian (giây)</label><input id="budget" name="budget" type="number" min="0" step="1" value="300" required></div>
+              <button class="button primary start-button" type="submit" disabled>Lập tuyến tham quan <span>↗</span></button>
+            </form>
+            <div id="tour-state" class="tour-state" hidden>
+              <div class="route-heading"><h3>Tuyến của bạn</h3><span id="remaining"></span></div>
+              <ol id="route-list" class="route-list"></ol>
+              <div id="recap" hidden></div>
+              <div class="tour-actions">
+                <button id="end-button" class="button subtle" type="button">Kết thúc</button>
+                <a id="download-log" class="button subtle" href="#" download hidden>Tải nhật ký ↓</a>
+                <button id="new-button" class="button primary" type="button" hidden>Tham quan mới</button>
+              </div>
+            </div>
+            <p id="tour-message" class="tour-message" role="status"></p>
+            <section id="point-card" class="point-card" hidden>
+              <p id="point-meta" class="eyebrow"></p><h3 id="point-name"></h3>
+              <p id="point-description"></p>
+              <p id="point-visit-status" class="point-visit-status"></p>
+              <div id="suggestions" class="suggestions"></div>
+            </section>
+            <section id="answer" class="answer" aria-live="polite" hidden></section>
+            <details id="simulation" class="details" hidden>
+              <summary>Mô phỏng đóng điểm</summary>
+              <div class="simulation-controls"><select id="block-point" aria-label="Điểm cần đóng"></select><button id="block-button" class="button outline" type="button">Đóng điểm</button></div>
+            </details>
+            <details id="tool-details" class="details" hidden>
+              <summary>Vết công cụ</summary><div id="tool-list"></div>
+            </details>
+          </div>
+          <form id="ask-form" class="ask-form">
+            <label class="visually-hidden" for="question">Hỏi hướng dẫn viên</label>
+            <input id="question" name="question" placeholder="Vào phòng để hỏi AI…" maxlength="500" required disabled>
+            <button id="send-button" type="submit" aria-label="Gửi câu hỏi" disabled>↑</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

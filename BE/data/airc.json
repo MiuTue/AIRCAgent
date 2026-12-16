@@ -1,0 +1,705 @@
+{
+  "schema_version": 2,
+  "name": "Không gian AIRC",
+  "simulated": true,
+  "rules": {
+    "max_exhibits": 2,
+    "count_travel_time": false
+  },
+  "scene": {
+    "units": "m",
+    "coordinate_order": [
+      "x",
+      "y",
+      "z"
+    ],
+    "up_axis": "y",
+    "floor_y": 0,
+    "wall_height_m": 3.4,
+    "wall_thickness_m": 0.18,
+    "spawn": {
+      "room_id": "lobby",
+      "floor_position": [
+        0,
+        0,
+        3.35
+      ],
+      "look_at": [
+        0,
+        1.65,
+        -0.7
+      ],
+      "desktop_eye_height_m": 1.65
+    },
+    "rooms": [
+      {
+        "id": "lobby",
+        "name": "Sảnh đón tiếp",
+        "min_xz": [
+          -5,
+          -5
+        ],
+        "max_xz": [
+          5,
+          5
+        ],
+        "floor_color": "#aebccc",
+        "accent_color": "#8ef4dd"
+      },
+      {
+        "id": "smarttravel",
+        "name": "Phòng SmartTravel",
+        "min_xz": [
+          -4,
+          -12
+        ],
+        "max_xz": [
+          4,
+          -5
+        ],
+        "floor_color": "#c3d9da",
+        "accent_color": "#73f3d4"
+      },
+      {
+        "id": "virtual",
+        "name": "Phòng VR/AR",
+        "min_xz": [
+          5,
+          -4
+        ],
+        "max_xz": [
+          12,
+          4
+        ],
+        "floor_color": "#c4b9e0",
+        "accent_color": "#c8aeff"
+      },
+      {
+        "id": "visual_qa",
+        "name": "Phòng Hỏi đáp trực quan",
+        "min_xz": [
+          -4,
+          5
+        ],
+        "max_xz": [
+          4,
+          12
+        ],
+        "floor_color": "#bfd5eb",
+        "accent_color": "#8ccaff"
+      },
+      {
+        "id": "smartcam",
+        "name": "Phòng SmartCam",
+        "min_xz": [
+          -12,
+          -4
+        ],
+        "max_xz": [
+          -5,
+          4
+        ],
+        "floor_color": "#d5c7b3",
+        "accent_color": "#ffd294"
+      }
+    ],
+    "walls": [
+      {
+        "from_xz": [
+          -5,
+          -5
+        ],
+        "to_xz": [
+          -1.4,
+          -5
+        ]
+      },
+      {
+        "from_xz": [
+          -5,
+          -5
+        ],
+        "to_xz": [
+          -5,
+          -1.4
+        ]
+      },
+      {
+        "from_xz": [
+          1.4,
+          -5
+        ],
+        "to_xz": [
+          5,
+          -5
+        ]
+      },
+      {
+        "from_xz": [
+          -5,
+          1.4
+        ],
+        "to_xz": [
+          -5,
+          5
+        ]
+      },
+      {
+        "from_xz": [
+          -4,
+          -12
+        ],
+        "to_xz": [
+          4,
+          -12
+        ]
+      },
+      {
+        "from_xz": [
+          -12,
+          -4
+        ],
+        "to_xz": [
+          -12,
+          4
+        ]
+      },
+      {
+        "from_xz": [
+          -4,
+          -5
+        ],
+        "to_xz": [
+          -4,
+          -12
+        ]
+      },
+      {
+        "from_xz": [
+          4,
+          -5
+        ],
+        "to_xz": [
+          4,
+          -12
+        ]
+      },
+      {
+        "from_xz": [
+          -5,
+          -4
+        ],
+        "to_xz": [
+          -12,
+          -4
+        ]
+      },
+      {
+        "from_xz": [
+          -5,
+          4
+        ],
+        "to_xz": [
+          -12,
+          4
+        ]
+      },
+      {
+        "from_xz": [
+          -5,
+          5
+        ],
+        "to_xz": [
+          -1.4,
+          5
+        ]
+      },
+      {
+        "from_xz": [
+          5,
+          -5
+        ],
+        "to_xz": [
+          5,
+          -1.4
+        ]
+      },
+      {
+        "from_xz": [
+          1.4,
+          5
+        ],
+        "to_xz": [
+          5,
+          5
+        ]
+      },
+      {
+        "from_xz": [
+          5,
+          1.4
+        ],
+        "to_xz": [
+          5,
+          5
+        ]
+      },
+      {
+        "from_xz": [
+          -4,
+          12
+        ],
+        "to_xz": [
+          4,
+          12
+        ]
+      },
+      {
+        "from_xz": [
+          12,
+          -4
+        ],
+        "to_xz": [
+          12,
+          4
+        ]
+      },
+      {
+        "from_xz": [
+          -4,
+          5
+        ],
+        "to_xz": [
+          -4,
+          12
+        ]
+      },
+      {
+        "from_xz": [
+          4,
+          5
+        ],
+        "to_xz": [
+          4,
+          12
+        ]
+      },
+      {
+        "from_xz": [
+          5,
+          -4
+        ],
+        "to_xz": [
+          12,
+          -4
+        ]
+      },
+      {
+        "from_xz": [
+          5,
+          4
+        ],
+        "to_xz": [
+          12,
+          4
+        ]
+      }
+    ],
+    "portals": [
+      {
+        "room_ids": [
+          "lobby",
+          "smarttravel"
+        ],
+        "center_xz": [
+          0,
+          -5
+        ],
+        "front_xz": [
+          0,
+          1
+        ],
+        "width_m": 2.8
+      },
+      {
+        "room_ids": [
+          "lobby",
+          "virtual"
+        ],
+        "center_xz": [
+          5,
+          0
+        ],
+        "front_xz": [
+          -1,
+          0
+        ],
+        "width_m": 2.8
+      },
+      {
+        "room_ids": [
+          "lobby",
+          "visual_qa"
+        ],
+        "center_xz": [
+          0,
+          5
+        ],
+        "front_xz": [
+          0,
+          -1
+        ],
+        "width_m": 2.8
+      },
+      {
+        "room_ids": [
+          "lobby",
+          "smartcam"
+        ],
+        "center_xz": [
+          -5,
+          0
+        ],
+        "front_xz": [
+          1,
+          0
+        ],
+        "width_m": 2.8
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "reception_desk",
+        "room_id": "lobby",
+        "kind": "reception",
+        "position": [
+          0,
+          0.52,
+          -0.65
+        ],
+        "size_m": [
+          2.55,
+          1.04,
+          0.85
+        ],
+        "color": "#20364e"
+      },
+      {
+        "id": "lobby_seat_east",
+        "room_id": "lobby",
+        "kind": "bench",
+        "position": [
+          3.45,
+          0.24,
+          3.45
+        ],
+        "size_m": [
+          1.5,
+          0.48,
+          0.65
+        ],
+        "color": "#416377"
+      },
+      {
+        "id": "lobby_seat_west",
+        "room_id": "lobby",
+        "kind": "bench",
+        "position": [
+          -3.45,
+          0.24,
+          3.45
+        ],
+        "size_m": [
+          1.5,
+          0.48,
+          0.65
+        ],
+        "color": "#416377"
+      },
+      {
+        "id": "travel_map",
+        "room_id": "smarttravel",
+        "kind": "map_table",
+        "position": [
+          -2.43,
+          0.415,
+          -8.15
+        ],
+        "size_m": [
+          1.06,
+          0.83,
+          1.95
+        ],
+        "color": "#267c72"
+      },
+      {
+        "id": "travel_seat",
+        "room_id": "smarttravel",
+        "kind": "bench",
+        "position": [
+          2.54,
+          0.23,
+          -8.38
+        ],
+        "size_m": [
+          1.08,
+          0.46,
+          1.38
+        ],
+        "color": "#416b70"
+      },
+      {
+        "id": "vr_console",
+        "room_id": "virtual",
+        "kind": "console",
+        "position": [
+          8.45,
+          0.46,
+          -2.73
+        ],
+        "size_m": [
+          1.43,
+          0.92,
+          0.68
+        ],
+        "color": "#7154a1"
+      },
+      {
+        "id": "vr_headset",
+        "room_id": "virtual",
+        "kind": "headset_stand",
+        "position": [
+          8.66,
+          0.49,
+          2.65
+        ],
+        "size_m": [
+          0.98,
+          0.98,
+          0.8
+        ],
+        "color": "#7859ae"
+      },
+      {
+        "id": "qa_workbench",
+        "room_id": "visual_qa",
+        "kind": "workstation",
+        "position": [
+          2.55,
+          0.395,
+          8.38
+        ],
+        "size_m": [
+          1.05,
+          0.79,
+          1.65
+        ],
+        "color": "#4977a1"
+      },
+      {
+        "id": "qa_display",
+        "room_id": "visual_qa",
+        "kind": "sample_board",
+        "position": [
+          -2.64,
+          0.48,
+          8.56
+        ],
+        "size_m": [
+          0.87,
+          0.96,
+          1.38
+        ],
+        "color": "#3a638b"
+      },
+      {
+        "id": "cam_tripod",
+        "room_id": "smartcam",
+        "kind": "tripod",
+        "position": [
+          -8.74,
+          0.71,
+          -2.53
+        ],
+        "size_m": [
+          0.85,
+          1.42,
+          0.85
+        ],
+        "color": "#9c6947"
+      },
+      {
+        "id": "cam_monitor",
+        "room_id": "smartcam",
+        "kind": "monitor",
+        "position": [
+          -8.66,
+          0.42,
+          2.57
+        ],
+        "size_m": [
+          1.34,
+          0.84,
+          0.74
+        ],
+        "color": "#8f683f"
+      }
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "ST",
+      "name": "AIRC-SmartTravel",
+      "area": "Làm việc",
+      "topic": "Du lịch",
+      "duration_s": 120,
+      "priority": 1,
+      "initial_status": "open",
+      "room_id": "smarttravel",
+      "display": {
+        "shape": "box",
+        "position": [
+          0,
+          0.6,
+          -10.55
+        ],
+        "size_m": [
+          1.8,
+          1.2,
+          0.8
+        ],
+        "front_xz": [
+          0,
+          1
+        ],
+        "approach_floor_position": [
+          0,
+          0,
+          -8.85
+        ]
+      },
+      "overview": "Khám phá cách một lịch trình được sắp theo ngày và theo thời gian, ngân sách, sở thích.",
+      "questions": [
+        "SmartTravel đề xuất gì?",
+        "Hệ thống cần thông tin đầu vào nào?",
+        "Bàn bản đồ minh họa gì?",
+        "SmartTravel có độ chính xác bao nhiêu?"
+      ]
+    },
+    {
+      "id": "VR",
+      "name": "Tham quan ảo VR/AR",
+      "area": "Họp",
+      "topic": "Du lịch",
+      "duration_s": 180,
+      "priority": 2,
+      "initial_status": "open",
+      "room_id": "virtual",
+      "display": {
+        "shape": "cylinder",
+        "position": [
+          10.55,
+          0.6,
+          0
+        ],
+        "size_m": [
+          1.6,
+          1.2,
+          1.6
+        ],
+        "front_xz": [
+          -1,
+          0
+        ],
+        "approach_floor_position": [
+          8.85,
+          0,
+          0
+        ]
+      },
+      "overview": "Khám phá cách di chuyển, quan sát và chọn trạm trong môi trường 3D bằng máy tính hoặc kính VR.",
+      "questions": [
+        "Bản mô phỏng hỗ trợ WebXR thế nào?",
+        "VR khác AR thế nào?",
+        "Cần kính để tham quan không?",
+        "Khu trải nghiệm có gì?"
+      ]
+    },
+    {
+      "id": "QA",
+      "name": "Hỏi đáp trực quan",
+      "area": "Làm việc",
+      "topic": "Du lịch",
+      "duration_s": 90,
+      "priority": 3,
+      "initial_status": "open",
+      "room_id": "visual_qa",
+      "display": {
+        "shape": "box",
+        "position": [
+          0,
+          0.6,
+          10.55
+        ],
+        "size_m": [
+          1.6,
+          1.2,
+          0.8
+        ],
+        "front_xz": [
+          0,
+          -1
+        ],
+        "approach_floor_position": [
+          0,
+          0,
+          8.85
+        ]
+      },
+      "overview": "Tìm hiểu cách câu hỏi về một hình ảnh được chuyển thành câu trả lời bằng ngôn ngữ tự nhiên.",
+      "questions": [
+        "Hệ thống VQA là gì?",
+        "VQA nhận đầu vào và trả gì?",
+        "Cho ví dụ về hỏi đáp trực quan."
+      ]
+    },
+    {
+      "id": "CAM",
+      "name": "AIRC-SmartCam",
+      "area": "Họp",
+      "topic": "Camera",
+      "duration_s": 120,
+      "priority": 4,
+      "initial_status": "open",
+      "room_id": "smartcam",
+      "display": {
+        "shape": "box",
+        "position": [
+          -10.55,
+          0.6,
+          0
+        ],
+        "size_m": [
+          1.6,
+          1.2,
+          0.8
+        ],
+        "front_xz": [
+          1,
+          0
+        ],
+        "approach_floor_position": [
+          -8.85,
+          0,
+          0
+        ]
+      },
+      "overview": "Quan sát trạm minh họa camera, màn hình theo dõi và bối cảnh nghiên cứu liên quan tại AIRC.",
+      "questions": [
+        "AIRC giới thiệu sản phẩm Camera nào?",
+        "Theo dõi đa camera gặp khó khăn gì?",
+        "Trạm camera minh họa gì?"
+      ]
+    }
+  ]
+}

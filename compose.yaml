@@ -1,0 +1,29 @@
+name: airc
+services:
+  be:
+    build: ./BE
+    environment:
+      AIRC_USE_OLLAMA: ${AIRC_USE_OLLAMA:-1}
+      AIRC_OLLAMA_MODEL: ${AIRC_OLLAMA_MODEL:-gemma4:e2b}
+      AIRC_OLLAMA_URL: ${AIRC_OLLAMA_URL:-http://host.docker.internal:11434}
+      AIRC_OLLAMA_TIMEOUT_S: ${AIRC_OLLAMA_TIMEOUT_S:-45}
+      AIRC_LOG_DIR: /srv/airc/runtime/sessions
+    volumes:
+      - airc-sessions:/srv/airc/runtime/sessions
+    ports:
+      - "127.0.0.1:${AIRC_BE_PORT:-18000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/scene', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  fe:
+    build: ./FE
+    ports:
+      - "127.0.0.1:${AIRC_FE_PORT:-5500}:80"
+    depends_on:
+      be:
+        condition: service_healthy
+
+volumes:
+  airc-sessions:

@@ -1,0 +1,28 @@
+{
+  "session_id": "630617cf-6255-4fa6-a773-116f7fc642ec",
+  "topic": "Du lịch",
+  "budget_s": 300,
+  "initial_route": [
+    "ST",
+    "VR"
+  ],
+  "viewed": [
+    "ST",
+    "QA"
+  ],
+  "route_changes": [
+    {
+      "plan_seq": 7,
+      "blocked_exhibit_id": "VR",
+      "reason": "point_closed",
+      "explanation": "Điểm tạm đóng. Agent tính lại tuyến từ các điểm còn hợp lệ.",
+      "route": [
+        "QA"
+      ]
+    }
+  ],
+  "remaining_s": 90,
+  "remaining_route": [],
+  "end_reason": "completed",
+  "end_explanation": "Đã hoàn tất tuyến tham quan."
+}

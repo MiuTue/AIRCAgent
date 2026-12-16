@@ -1,0 +1,100 @@
+{
+  "session_id": "630617cf-6255-4fa6-a773-116f7fc642ec",
+  "events": [
+    {
+      "seq": 1,
+      "t_ms": 0,
+      "type": "start",
+      "topic": "Du lịch",
+      "budget_s": 300,
+      "mode": "adaptive"
+    },
+    {
+      "seq": 2,
+      "t_ms": 0,
+      "type": "plan",
+      "route": [
+        "ST",
+        "VR"
+      ],
+      "reason": "initial",
+      "blocked_exhibit_id": null
+    },
+    {
+      "seq": 3,
+      "t_ms": 6,
+      "type": "open",
+      "exhibit_id": "ST",
+      "duration_s": 120
+    },
+    {
+      "seq": 4,
+      "t_ms": 8,
+      "type": "answer",
+      "exhibit_id": "ST",
+      "source_id": "ST-REPORT-TOUR-BUILDER",
+      "trace": {
+        "tool": "lookup_evidence",
+        "input": {
+          "exhibit_id": "ST",
+          "intent": "capability"
+        },
+        "result": {
+          "candidate_source_ids": [
+            "ST-REPORT-TOUR-BUILDER"
+          ],
+          "source_id": "ST-REPORT-TOUR-BUILDER",
+          "outcome": "grounded"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "t_ms": 10,
+      "type": "answer",
+      "exhibit_id": "ST",
+      "source_id": null,
+      "trace": {
+        "tool": "lookup_evidence",
+        "input": {
+          "exhibit_id": "ST",
+          "intent": "accuracy"
+        },
+        "result": {
+          "candidate_source_ids": [],
+          "source_id": null,
+          "outcome": "insufficient_evidence"
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "t_ms": 11,
+      "type": "blocked",
+      "exhibit_id": "VR"
+    },
+    {
+      "seq": 7,
+      "t_ms": 11,
+      "type": "plan",
+      "route": [
+        "QA"
+      ],
+      "reason": "point_closed",
+      "blocked_exhibit_id": "VR"
+    },
+    {
+      "seq": 8,
+      "t_ms": 12,
+      "type": "open",
+      "exhibit_id": "QA",
+      "duration_s": 90
+    },
+    {
+      "seq": 9,
+      "t_ms": 13,
+      "type": "end",
+      "reason": "completed"
+    }
+  ]
+}
