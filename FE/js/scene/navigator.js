@@ -47,8 +47,8 @@ export function mountGallery(viewport, catalog, { onPosition, onSelect, onIntera
 
   function location() {
     if (!xrActive) return rig.position;
-    renderer.xr.getCamera().getWorldPosition(xrOrigin);
-    return xrOrigin;
+    // Three.js updates this camera with the headset pose under the moving rig.
+    return camera.getWorldPosition(xrOrigin);
   }
 
   function collides(x, z) {
@@ -132,8 +132,7 @@ export function mountGallery(viewport, catalog, { onPosition, onSelect, onIntera
 
   function moveIntent(side, ahead, dt) {
     if (!side && !ahead) return;
-    const view = xrActive ? renderer.xr.getCamera() : camera;
-    view.getWorldDirection(forward);
+    camera.getWorldDirection(forward);
     forward.y = 0;
     forward.normalize();
     strafe.set(-forward.z, 0, forward.x);
@@ -270,7 +269,8 @@ export function mountGallery(viewport, catalog, { onPosition, onSelect, onIntera
       xrActive = active;
       keys.clear();
       steps.length = 0;
-      camera.position.y = active ? 0 : eyeHeight;
+      camera.position.set(0, active ? 0 : eyeHeight, 0);
+      camera.rotation.set(0, 0, 0);
       pitch = 0;
       applyView();
     },

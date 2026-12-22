@@ -358,28 +358,34 @@ for (const button of document.querySelectorAll('[data-move]')) {
 
 function headsetPanel() {
   const near = gallery.nearest();
+  const next = getPoint(tour?.next_exhibit_id);
+  const route = tour?.remaining_route.join(' → ');
+  const progress = tour?.end_reason ? 'Đã kết thúc' : route || 'Hết tuyến';
   const ready = near && (near === tour?.next_exhibit_id || tour?.viewed.includes(near));
   const actions = [];
   if (!tour) actions.push({ id: 'start', label: 'Bắt đầu tour' });
   if (ready && isActive()) actions.push({ id: 'open', label: `Mở thẻ ${near}` });
   if (activeCard && !tour?.closed.includes(activeCard.id)) {
     for (const [index, text] of (activeCard.questions || []).entries()) {
-      if (actions.length < 3) actions.push({ id: `question-${index}`, label: text });
+      if (actions.length < 5) actions.push({ id: `question-${index}`, label: text });
     }
   }
   return {
-    title: activeCard?.name || (tour?.next_exhibit_id ? `Tiếp theo · ${tour.next_exhibit_id}` : 'Không gian AIRC'),
+    progress: tour ? `${progress}   ·   Còn ${tour.remaining_s} giây` : '',
+    title: next ? `Tiếp theo · ${next.name} (${next.duration_s} giây)` : activeCard?.name || 'Không gian AIRC',
     body: activeAnswer
       ? [activeAnswer.answer, activeAnswer.quote].filter(Boolean).join(' — ')
-      : activeCard?.overview || message.textContent || 'Dùng cần điều khiển để di chuyển. Hướng tia vào thẻ hoặc menu và bóp cò để chọn.',
+      : (activeCard && tour ? `${activeCard.name} · ${activeCard.overview}` : message.textContent)
+        || 'Dùng cần điều khiển để di chuyển. Hướng tia vào thẻ hoặc menu và bóp cò để chọn.',
     source: activeAnswer?.source_id ? `${activeAnswer.source_id}${activeAnswer.source?.kind === 'simulated_room_context' ? ' · Minh họa' : ''}` : '',
     actions: busy ? [] : actions,
   };
 }
 
 function headsetAction(id) {
-  if (id === 'start') form.requestSubmit();
-  else if (id === 'open') selectExhibit(gallery.nearest(), gallery.nearest());
+  if (id === 'start') {
+    if (!tour && !busy) form.requestSubmit();
+  } else if (id === 'open') selectExhibit(gallery.nearest(), gallery.nearest());
   else if (id.startsWith('question-')) {
     const index = Number(id.slice('question-'.length));
     const phrase = activeCard?.questions?.[index];

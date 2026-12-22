@@ -26,8 +26,9 @@ export async function enableHeadset(gallery, button, hint, controller) {
   }
 
   renderer.xr.setReferenceSpaceType('local-floor');
+  const panelHeight = 720;
   const hud = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.22, 0.74),
+    new THREE.PlaneGeometry(1.22, 1.22 * panelHeight / 950),
     new THREE.MeshBasicMaterial({ depthTest: false }),
   );
   hud.renderOrder = 10;
@@ -50,15 +51,20 @@ export async function enableHeadset(gallery, button, hint, controller) {
     const key = JSON.stringify(panel);
     if (key === previous) return;
     previous = key;
-    const nextMap = labelTexture(950, 580, (ctx) => {
+    const nextMap = labelTexture(950, panelHeight, (ctx) => {
       ctx.fillStyle = '#101926';
-      ctx.fillRect(0, 0, 950, 580);
+      ctx.fillRect(0, 0, 950, panelHeight);
       ctx.strokeStyle = '#58b6a8';
       ctx.lineWidth = 6;
-      ctx.strokeRect(3, 3, 944, 574);
+      ctx.strokeRect(3, 3, 944, panelHeight - 6);
       ctx.fillStyle = '#80efd7';
       ctx.font = '700 26px "Segoe UI", sans-serif';
       ctx.fillText('AIRC   /   HƯỚNG DẪN VIÊN', 39, 56);
+      if (panel.progress) {
+        ctx.textAlign = 'right';
+        ctx.fillText(panel.progress, 911, 56, 465);
+        ctx.textAlign = 'left';
+      }
       ctx.fillStyle = '#f2f8fb';
       ctx.font = '700 38px "Segoe UI", sans-serif';
       ctx.fillText(panel.title, 39, 111, 872);
@@ -76,7 +82,7 @@ export async function enableHeadset(gallery, button, hint, controller) {
         ctx.fillRect(38, y, 874, 54);
         ctx.fillStyle = index === 0 ? '#092920' : '#e8f4fa';
         ctx.font = '700 24px "Segoe UI", sans-serif';
-        ctx.fillText(action.label, 55, y + 35, 845);
+        ctx.fillText(`${index + 1}. ${action.label}`, 55, y + 35, 845);
         return { ...action, y };
       });
     });
@@ -85,12 +91,43 @@ export async function enableHeadset(gallery, button, hint, controller) {
     hud.material.needsUpdate = true;
   }
 
+  function pointAtPanel(hand) {
+    hand.getWorldPosition(raycaster.ray.origin);
+    rotation.extractRotation(hand.matrixWorld);
+    raycaster.ray.direction.set(0, 0, -1).applyMatrix4(rotation).normalize();
+    const hit = raycaster.intersectObject(hud, false)[0];
+    if (!hit) return null;
+    const x = hit.uv.x * 950;
+    const row = (1 - hit.uv.y) * panelHeight;
+    const action = actions.find(({ y }) => x >= 38 && x <= 912 && row >= y && row <= y + 54);
+    return { hit, action };
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (!activeSession || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target.closest?.('input, select, textarea, [contenteditable]')) return;
+    const action = actions[Number(event.key) - 1];
+    if (action) {
+      event.preventDefault();
+      controller.action(action.id);
+    }
+  });
+
+  const pointers = new Map();
   for (let index = 0; index < 2; index += 1) {
     const hand = renderer.xr.getController(index);
     const line = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -3)]),
       new THREE.LineBasicMaterial({ color: '#92ffe2' }),
     );
+    const cursor = new THREE.Mesh(
+      new THREE.CircleGeometry(0.013, 24),
+      new THREE.MeshBasicMaterial({ depthTest: false, depthWrite: false }),
+    );
+    cursor.renderOrder = hud.renderOrder + 1;
+    cursor.visible = false;
+    hud.add(cursor);
+    pointers.set(hand, cursor);
     line.visible = false;
     hand.add(line);
     rig.add(hand);
@@ -103,16 +140,10 @@ export async function enableHeadset(gallery, button, hint, controller) {
       line.visible = false;
     });
     hand.addEventListener('select', () => {
-      hand.getWorldPosition(raycaster.ray.origin);
-      rotation.identity().extractRotation(hand.matrixWorld);
-      raycaster.ray.direction.set(0, 0, -1).applyMatrix4(rotation).normalize();
-      const panelHit = raycaster.intersectObject(hud)[0];
-      if (panelHit) {
-        const row = (1 - panelHit.uv.y) * 580;
-        if (panelHit.uv.x > 38 / 950 && panelHit.uv.x < 912 / 950) {
-          const selected = actions.find(({ y }) => row >= y && row <= y + 54);
-          if (selected) controller.action(selected.id);
-        }
+      if (!activeSession || !hand.visible) return;
+      const panel = pointAtPanel(hand);
+      if (panel) {
+        if (panel.action) controller.action(panel.action.id);
         return;
       }
       const hit = raycaster.intersectObjects(gallery.pickables)[0];
@@ -131,7 +162,7 @@ export async function enableHeadset(gallery, button, hint, controller) {
         break;
       }
     }
-    const view = renderer.xr.getCamera();
+    const view = gallery.camera;
     view.getWorldPosition(head);
     view.getWorldDirection(direction);
     direction.y = 0;
@@ -144,6 +175,16 @@ export async function enableHeadset(gallery, button, hint, controller) {
     else { hud.position.copy(target); placed = true; }
     hud.lookAt(facing.copy(head).setY(hud.position.y));
     updatePanel(controller.panel());
+    hud.updateMatrixWorld();
+    for (const [hand, cursor] of pointers) {
+      const panel = hand.visible && inputSources.has(hand) && pointAtPanel(hand);
+      cursor.visible = Boolean(panel);
+      if (panel) {
+        cursor.position.copy(panel.hit.point);
+        hud.worldToLocal(cursor.position);
+        cursor.material.color.set(panel.action ? '#ffad19' : '#ffffff');
+      }
+    }
   });
 
   button.disabled = false;
@@ -168,6 +209,8 @@ export async function enableHeadset(gallery, button, hint, controller) {
       placed = false;
       hud.visible = true;
       await renderer.xr.setSession(session);
+      if (activeSession !== session) return;
+      controller.action('start');
       button.querySelector('span').textContent = 'Thoát VR';
     } catch (error) {
       if (activeSession) await activeSession.end().catch(() => {});
